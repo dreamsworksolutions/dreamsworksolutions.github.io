@@ -45,6 +45,75 @@
       --badge-text: #92690c;
       --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
+    /* =====================================================================
+       SECRET THEME 1: HACKER (TERMINAL GREEN)
+       ===================================================================== */
+    [data-theme="hacker"] {
+      --bg: #0b0d0c;
+      --bg-grad: radial-gradient(circle at top, #121c15 0%, #0b0d0c 60%);
+      --surface: #111613;
+      --surface-hover: #162019;
+      --border: #1f3325;
+      --border-accent: rgba(181, 232, 83, 0.55);
+      --text: #eaeaea;
+      --text-muted: #8aa392;
+      --accent: #b5e853;
+      --accent-soft: rgba(181, 232, 83, 0.12);
+      --accent-text: #0b0d0c;
+      --badge-bg: rgba(181, 232, 83, 0.16);
+      --badge-text: #b5e853;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    [data-theme="hacker"] body {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    /* =====================================================================
+       SECRET THEME 2: ARCHITECT (BLUEPRINT BLUE)
+       ===================================================================== */
+    [data-theme="architect"] {
+      --bg: #f0f5fa;
+      --bg-grad: radial-gradient(circle at top, #ffffff 0%, #e6eff8 68%);
+      --surface: #ffffff;
+      --surface-hover: #f8fbff;
+      --border: #cbd9e8;
+      --border-accent: rgba(40, 121, 208, 0.55);
+      --text: #162436;
+      --text-muted: #4b617a;
+      --accent: #2879d0;
+      --accent-soft: rgba(40, 121, 208, 0.10);
+      --accent-text: #ffffff;
+      --badge-bg: rgba(40, 121, 208, 0.12);
+      --badge-text: #1d5fa7;
+      --shadow: 0 8px 24px rgba(22, 36, 54, 0.08);
+    }
+
+    /* =====================================================================
+       SECRET THEME 3: MERLOT (EDITORIAL BURGUNDY & PARCHMENT)
+       ===================================================================== */
+    [data-theme="merlot"] {
+      --bg: #f6f1e9;
+      --bg-grad: radial-gradient(circle at top, #fdfaf4 0%, #eee5d8 68%);
+      --surface: #fffdf9;
+      --surface-hover: #fcf7ee;
+      --border: #dfd3c3;
+      --border-accent: rgba(124, 29, 46, 0.50);
+      --text: #2a1d1f;
+      --text-muted: #6b5356;
+      --accent: #7c1d2e;
+      --accent-soft: rgba(124, 29, 46, 0.09);
+      --accent-text: #fffdf9;
+      --badge-bg: rgba(124, 29, 46, 0.12);
+      --badge-text: #7c1d2e;
+      --shadow: 0 8px 24px rgba(42, 29, 31, 0.08);
+    }
+
+    [data-theme="merlot"] h1,
+    [data-theme="merlot"] .monogram {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -67,8 +136,33 @@
     /* Top utility bar */
     .topbar {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 12px;
+    }
+
+    .secret-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.35;
+      transition: all 0.2s ease;
+    }
+
+    .secret-btn:hover,
+    .secret-btn.active {
+      opacity: 1;
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--accent);
     }
 
     .theme-btn {
@@ -346,6 +440,10 @@
 <body>
   <div class="container">
     <div class="topbar">
+      <button class="secret-btn" id="secretThemeToggle" aria-label="Cycle secret themes" title="Secret themes">
+        <span id="secretIcon">◈</span>
+        <span id="secretLabel"></span>
+      </button>
       <button class="theme-btn" id="themeToggle" aria-label="Switch color theme">
         <span id="themeIcon">☀</span>
         <span id="themeLabel">Executive Light</span>
@@ -497,16 +595,35 @@
     const themeToggle = document.getElementById("themeToggle");
     const themeIcon = document.getElementById("themeIcon");
     const themeLabel = document.getElementById("themeLabel");
+    const secretToggle = document.getElementById("secretThemeToggle");
+    const secretLabel = document.getElementById("secretLabel");
+
+    const SECRET_THEMES = [
+      { id: "hacker", label: "Hacker" },
+      { id: "architect", label: "Architect" },
+      { id: "merlot", label: "Merlot" }
+    ];
 
     function applyTheme(theme) {
       root.setAttribute("data-theme", theme);
       localStorage.setItem("dws_theme", theme);
-      if (theme === "dark") {
-        themeIcon.textContent = "☀";
-        themeLabel.textContent = "Executive Light";
-      } else {
+
+      const secretMatch = SECRET_THEMES.find(t => t.id === theme);
+      if (secretMatch) {
+        secretToggle.classList.add("active");
+        secretLabel.textContent = secretMatch.label;
         themeIcon.textContent = "☾";
         themeLabel.textContent = "Carbon Dark";
+      } else {
+        secretToggle.classList.remove("active");
+        secretLabel.textContent = "";
+        if (theme === "dark") {
+          themeIcon.textContent = "☀";
+          themeLabel.textContent = "Executive Light";
+        } else {
+          themeIcon.textContent = "☾";
+          themeLabel.textContent = "Carbon Dark";
+        }
       }
     }
 
@@ -514,7 +631,15 @@
     applyTheme(savedTheme);
 
     themeToggle.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      const current = root.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    secretToggle.addEventListener("click", () => {
+      const current = root.getAttribute("data-theme");
+      const idx = SECRET_THEMES.findIndex(t => t.id === current);
+      const next = SECRET_THEMES[(idx + 1) % SECRET_THEMES.length].id;
       applyTheme(next);
     });
 
