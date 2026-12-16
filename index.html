@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dreams Work Solutions — Systems, Templates & Blueprints</title>
+  <meta name="description" content="Practical business SOPs, freelance kits, Linux blueprints, and personal systems by Dreams Work Solutions." />
+  <style>
+    /* =====================================================================
+       THEME 4 (DEFAULT DARK): CARBON & AMBER
+       ===================================================================== */
+    :root, [data-theme="dark"] {
+      --bg: #0f1115;
+      --bg-grad: radial-gradient(circle at top, #1b1f27 0%, #0f1115 58%);
+      --surface: #171a21;
+      --surface-hover: #1e222b;
+      --border: #272c37;
+      --border-accent: rgba(245, 158, 11, 0.45);
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.12);
+      --accent-text: #111318;
+      --badge-bg: rgba(245, 158, 11, 0.14);
+      --badge-text: #fbbf24;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    /* =====================================================================
+       THEME 2 (LIGHT MODE): EXECUTIVE SLATE & GOLD
+       ===================================================================== */
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-grad: radial-gradient(circle at top, #ffffff 0%, #f1f5f9 65%);
+      --surface: #ffffff;
+      --surface-hover: #fdfefe;
+      --border: #e2e8f0;
+      --border-accent: rgba(180, 134, 24, 0.55);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #b48618;
+      --accent-soft: rgba(180, 134, 24, 0.09);
+      --accent-text: #ffffff;
+      --badge-bg: rgba(180, 134, 24, 0.12);
+      --badge-text: #92690c;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 28px 16px 56px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Top utility bar */
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .monogram {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--surface) 0%, var(--bg) 100%);
+      border: 1.5px solid var(--border-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .tagline {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 480px;
+      margin: 0 auto 18px;
+    }
+
+    .primary-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--accent-text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 22px;
+      border-radius: 10px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .primary-cta:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    /* Branch Filter Pills */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 24px 0 26px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Sections */
+    .branch {
+      margin-bottom: 30px;
+    }
+
+    .branch-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .branch-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+    }
+
+    .branch-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Product Cards */
+    .card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .card.bundle {
+      border: 1.5px solid var(--border-accent);
+      background: linear-gradient(135deg, var(--surface) 0%, var(--accent-soft) 100%);
+    }
+
+    .card-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+    }
+
+    .card-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .card-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .price {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .card.bundle .price {
+      color: var(--accent);
+    }
+
+    .arrow {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .card:hover .arrow {
+      transform: translateX(3px);
+      color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .socials a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.84rem;
+    }
+
+    .socials a:hover {
+      color: var(--accent);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 1.45rem; }
+      .card { padding: 13px 14px; }
+      .card-title { font-size: 0.93rem; }
+      .branch-header { flex-direction: column; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <button class="theme-btn" id="themeToggle" aria-label="Switch color theme">
+        <span id="themeIcon">☀</span>
+        <span id="themeLabel">Executive Light</span>
+      </button>
+    </div>
+
+    <header>
+      <div class="monogram">DWS</div>
+      <h1 id="brandName">Dreams Work Solutions</h1>
+      <p class="tagline" id="brandTagline">
+        Practical business SOPs, freelance templates, Linux blueprints, and personal systems—built to save you hours immediately.
+      </p>
+      <a class="primary-cta" id="mainStoreBtn" href="https://whop.com/dream-work-solutions/" target="_blank" rel="noopener">
+        Visit Full Whop Store &rarr;
+      </a>
+    </header>
+
+    <nav class="tabs" aria-label="Filter by branch">
+      <button class="tab-btn active" data-filter="all">All Systems</button>
+      <button class="tab-btn" data-filter="business">Business &amp; Freelance</button>
+      <button class="tab-btn" data-filter="linux">Linux &amp; Privacy</button>
+      <button class="tab-btn" data-filter="personal">Personal &amp; Logic</button>
+    </nav>
+
+    <main id="catalog"></main>
+
+    <footer>
+      <div class="socials" id="socialLinks"></div>
+      <p>&copy; <span id="year"></span> Dreams Work Solutions. Instant digital delivery via Whop.</p>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // EASY EDIT SECTION: PASTE YOUR WHOP CHECKOUT LINKS BELOW
+    // =========================================================================
+    const CONFIG = {
+      defaultTheme: "dark", // Change to "light" if you want Executive Slate & Gold first
+      whopStoreUrl: "https://whop.com/dream-work-solutions/",
+      socials: [
+        // Delete or leave url empty ("") to hide any link you don't use yet
+        { label: "Whop Store", url: "https://whop.com/dream-work-solutions/" },
+        { label: "Instagram (@dreams_work_solutions)", url: "https://instagram.com/dreams_work_solutions" },
+        { label: "X / Twitter", url: "" },
+        { label: "YouTube", url: "" },
+        { label: "Contact Email", url: "mailto:hello@dreamsworksolutions.com" }
+      ],
+      branches: [
+        {
+          id: "business",
+          title: "Business & Freelance Ops",
+          subtitle: "Client workflows, proposals & AI systems",
+          items: [
+            {
+              title: "Solopreneur Profit Kit (3-Pack Bundle)",
+              desc: "Includes SOP & Onboarding Kit + AI Workflow Playbook + Freelance Proposal & Invoice Pack.",
+              price: "$49",
+              badge: "Save $13",
+              bundle: true,
+              url: "https://whop.com/dream-work-solutions/"
+            },
+            {
+              title: "Small-Business SOP & Client Onboarding Kit",
+              desc: "48-hr onboarding checklist, intake form, welcome & scope-creep scripts, SOP template (PDF + DOCX).",
+              price: "$19",
+              url: "https://whop.com/dream-work-solutions/small-business-sop-client-onboarding-kit/"
+            },
+            {
+              title: "AI Workflow & Prompt Playbook for Solopreneurs",
+              desc: "R-C-T-F-C framework + 10 role-based business prompts for research, offers, copy & QA (PDF + DOCX).",
+              price: "$19",
+              url: "https://whop.com/dream-work-solutions/"
+            },
+            {
+              title: "Freelance Proposal, Scope & Invoice Starter Pack",
+              desc: "1-page tiered proposal, Change-Order form, clean invoice template & overdue scripts (PDF + DOCX).",
+              price: "$24",
+              url: "https://whop.com/dream-work-solutions/"
+            }
+          ]
+        },
+        {
+          id: "linux",
+          title: "Linux & Privacy Tech",
+          subtitle: "Terminal speed, self-hosting & Mac-on-Linux",
+          items: [
+            {
+              title: "Sovereign Linux Stack (2-Pack Bundle)",
+              desc: "Linux/DevOps/Mac-Linux Cheat Sheet Pack + Self-Hosting & Privacy Home-Server Blueprint.",
+              price: "$25",
+              badge: "Save $6",
+              bundle: true,
+              url: "https://whop.com/dream-work-solutions/"
+            },
+            {
+              title: "Linux, DevOps & Mac-Linux Cheat Sheet Pack",
+              desc: "Desk-ready CLI, systemd, Podman/Docker, Git, SSH/UFW & Mac hardware tuning (PDF + DOCX).",
+              price: "$12",
+              url: "https://whop.com/dream-work-solutions/"
+            },
+            {
+              title: "Self-Hosting & Privacy Home-Server Blueprint",
+              desc: "Replace cloud subscriptions: Tailscale VPN, Docker/Podman compose stack & Restic 3-2-1 backups.",
+              price: "$19",
+              url: "https://whop.com/dream-work-solutions/"
+            }
+          ]
+        },
+        {
+          id: "personal",
+          title: "Personal Systems & Logic",
+          subtitle: "Household ops, conditioning & sharp thinking",
+          items: [
+            {
+              title: "Life & Logic Systems Pack (3-Pack Bundle)",
+              desc: "Deductive Logic Drill Packet + Home & Emergency Binder + 30-Day Fitness & Habit Tracker.",
+              price: "$29",
+              badge: "Save $14",
+              bundle: true,
+              url: "https://whop.com/dream-work-solutions/"
+            },
+            {
+              title: "Deductive Logic & Interview Drill Packet (Vol. 1)",
+              desc: "Rules of inference cheat sheet, 15 timed LSAT/interview drills & formal Proof Key (PDF + DOCX).",
+              price: "$14",
+              url: "https://whop.com/dream-work-solutions/"
+            },
+            {
+              title: "Home, Finance, Moving & Emergency Binder",
+              desc: "Utility shutoffs, bill/subscription audit, seasonal maintenance, 30-day moving & 72-hr go-bag.",
+              price: "$17",
+              url: "https://whop.com/dream-work-solutions/"
+            },
+            {
+              title: "30-Day Fitness, Cold-Weather & Habit Tracker Kit",
+              desc: "5-day zero-gym all-weather split, 30-day Daily 5 Habit Scorecard & weekly reflection logs.",
+              price: "$12",
+              url: "https://whop.com/dream-work-solutions/"
+            }
+          ]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // RENDERER & THEME LOGIC (NO NEED TO EDIT BELOW)
+    // =========================================================================
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      localStorage.setItem("dws_theme", theme);
+      if (theme === "dark") {
+        themeIcon.textContent = "☀";
+        themeLabel.textContent = "Executive Light";
+      } else {
+        themeIcon.textContent = "☾";
+        themeLabel.textContent = "Carbon Dark";
+      }
+    }
+
+    const savedTheme = localStorage.getItem("dws_theme") || CONFIG.defaultTheme;
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    document.getElementById("mainStoreBtn").href = CONFIG.whopStoreUrl;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Render catalog
+    const catalogEl = document.getElementById("catalog");
+    CONFIG.branches.forEach(branch => {
+      const sec = document.createElement("section");
+      sec.className = "branch";
+      sec.dataset.branch = branch.id;
+
+      const cardsHtml = branch.items.map(item => `
+        <a class="card ${item.bundle ? "bundle" : ""}" href="${item.url}" target="_blank" rel="noopener">
+          <div class="card-info">
+            <div class="card-top">
+              <span class="card-title">${item.title}</span>
+              ${item.badge ? `<span class="badge">${item.badge}</span>` : ""}
+            </div>
+            <p class="card-desc">${item.desc}</p>
+          </div>
+          <div class="card-right">
+            <span class="price">${item.price}</span>
+            <span class="arrow">&rarr;</span>
+          </div>
+        </a>
+      `).join("");
+
+      sec.innerHTML = `
+        <div class="branch-header">
+          <span class="branch-title">${branch.title}</span>
+          <span class="branch-sub">${branch.subtitle}</span>
+        </div>
+        <div class="card-list">${cardsHtml}</div>
+      `;
+      catalogEl.appendChild(sec);
+    });
+
+    // Render socials
+    const socialsEl = document.getElementById("socialLinks");
+    CONFIG.socials.filter(s => s.url && s.url.trim() !== "").forEach(s => {
+      const a = document.createElement("a");
+      a.href = s.url;
+      a.textContent = s.label;
+      if (!s.url.startsWith("mailto:")) {
+        a.target = "_blank";
+        a.rel = "noopener";
+      }
+      socialsEl.appendChild(a);
+    });
+
+    // Branch filter tabs
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const sections = document.querySelectorAll(".branch");
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        sections.forEach(sec => {
+          sec.classList.toggle("hidden", filter !== "all" && sec.dataset.branch !== filter);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
